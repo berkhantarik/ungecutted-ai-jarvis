@@ -32,3 +32,9 @@ export const staggerChildren = {
   },
 }
 
+// CSS Class Helpers for Jarvis Orb
+export const orbAnimations = {
+  idle: 'orb-idle',
+  speaking: 'orb-speaking',
+  expand: 'transition-all duration-500 ease-in-out transform',
+}

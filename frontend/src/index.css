@@ -18,6 +18,63 @@
   animation: slide-in-right 0.3s ease-out;
 }
 
+/* Jarvis Orb Animations */
+@keyframes orb-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), inset 0 0 20px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+    box-shadow: 0 0 50px rgba(16, 185, 129, 0.6), inset 0 0 30px rgba(16, 185, 129, 0.4);
+  }
+}
+
+@keyframes orb-speaking {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  }
+  25% {
+    transform: scale(1.1);
+    box-shadow: 0 0 60px rgba(14, 165, 233, 0.7);
+  }
+  50% {
+    transform: scale(0.95);
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+  }
+  75% {
+    transform: scale(1.05);
+    box-shadow: 0 0 70px rgba(14, 165, 233, 0.6);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  }
+}
+
+@keyframes orb-liquid {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
+
+.orb-idle {
+  animation: orb-pulse 4s ease-in-out infinite, orb-liquid 8s ease-in-out infinite;
+}
+
+.orb-speaking {
+  animation: orb-speaking 2s ease-in-out infinite, orb-liquid 3s ease-in-out infinite;
+}
+
 /* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
@@ -57,7 +114,7 @@ html {
 
 /* Transition Defaults */
 * {
-  transition-property: color, background-color, border-color, opacity, transform;
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow, border-radius;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
@@ -93,4 +150,3 @@ body {
   width: 100%;
   min-height: 100vh;
 }
-
