@@ -42,14 +42,22 @@ npm install
 
 ### 2. Umgebungsvariablen einrichten
 
-Erstelle eine `.env` Datei im `frontend` Ordner:
+Erstelle eine `.env` Datei im `frontend` Ordner (kopiere von `.env.example`):
 
 ```env
+# Supabase Configuration
 VITE_SUPABASE_URL=deine_supabase_url
 VITE_SUPABASE_ANON_KEY=dein_supabase_anon_key
+
+# OpenAI Configuration
 VITE_OPENAI_API_KEY=dein_openai_api_key
-VITE_MCP_SERVER_URL=http://localhost:3001
+
+# Context7 MCP Configuration
+VITE_CONTEXT7_API_URL=https://context7.com/api/v1
+VITE_CONTEXT7_API_KEY=dein_context7_api_key
 ```
+
+**Wichtig:** Kopiere `.env.example` zu `.env` und trage deine echten Werte ein.
 
 ### 3. Supabase Setup
 
@@ -60,14 +68,16 @@ VITE_MCP_SERVER_URL=http://localhost:3001
    - Kopiere den Inhalt von `database/schema.sql`
    - Führe es aus
 
-### 4. MCP Server starten (optional)
+### 4. Context7 MCP Setup
 
-```bash
-cd backend
-npm start
-```
+**Context7 für Cursor AI:**
+- Context7 MCP läuft direkt in Cursor über `@upstash/context7-mcp`
+- Konfiguration in `~/.cursor/mcp.json` (siehe Context7 Dokumentation)
+- API-Key in die Konfiguration eintragen
 
-Der MCP Server läuft dann auf `http://localhost:3001`
+**Context7 für Frontend:**
+- API-Key in `.env` Datei eintragen (`VITE_CONTEXT7_API_KEY`)
+- Frontend nutzt Context7 API direkt für Dokumentation und Code-Beispiele
 
 ### 5. Frontend starten
 
@@ -157,10 +167,11 @@ npm run lint
 - Füge `VITE_OPENAI_API_KEY` zur `.env` Datei hinzu
 - Erstelle einen API Key auf [platform.openai.com](https://platform.openai.com/api-keys)
 
-### "MCP Server nicht erreichbar"
+### "Context7 API Key ist nicht konfiguriert"
 
-- Starte den MCP Server: `cd backend && npm start`
-- Oder setze `VITE_MCP_SERVER_URL` in der `.env` Datei
+- Füge `VITE_CONTEXT7_API_KEY` zur `.env` Datei hinzu
+- Hole deinen API-Key aus deinem Context7 Account
+- Frontend nutzt Context7 API direkt, kein separater Server nötig
 
 ## Lizenz
 
