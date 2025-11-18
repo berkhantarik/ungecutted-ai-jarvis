@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
+import { getCurrentUser } from '../services/auth'
+import { getRedirectPath } from '../utils/roleGuard'
 import AuthLayout from '../components/AuthLayout'
 
 export default function Register() {
@@ -36,7 +38,13 @@ export default function Register() {
 
       if (error) throw error
 
-      navigate('/chat')
+      // Wait a bit for profile to be created by trigger
+      await new Promise(resolve => setTimeout(resolve, 1000))
+
+      // Get user with profile to determine redirect
+      const user = await getCurrentUser()
+      const redirectPath = getRedirectPath(user?.profile?.role, !!user)
+      navigate(redirectPath)
     } catch (error: any) {
       setError(error.message || 'Ein Fehler ist aufgetreten')
     } finally {

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase'
+import { getCurrentUser } from '../services/auth'
+import { getRedirectPath } from '../utils/roleGuard'
 import AuthLayout from '../components/AuthLayout'
 
 export default function Login() {
@@ -16,17 +18,46 @@ export default function Login() {
     setError(null)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
       if (error) throw error
 
-      navigate('/chat')
+      if (!data.user) {
+        throw new Error('Login fehlgeschlagen - kein User erhalten')
+      }
+
+      // Try to get user with profile, but don't wait too long
+      let user = null
+      try {
+        const userPromise = getCurrentUser()
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Timeout')), 3000)
+        )
+        user = await Promise.race([userPromise, timeoutPromise]) as any
+      } catch (error) {
+        console.warn('Could not load user profile immediately:', error)
+        // Continue anyway - profile might be created by trigger
+        user = {
+          id: data.user.id,
+          email: data.user.email,
+          profile: null
+        }
+      }
+
+      // Determine redirect path
+      const redirectPath = getRedirectPath(user?.profile?.role, !!user)
+      
+      // Navigate immediately
+      navigate(redirectPath)
+      
+      // Reset loading after navigation starts
+      setTimeout(() => setLoading(false), 100)
     } catch (error: any) {
+      console.error('Login error:', error)
       setError(error.message || 'Ein Fehler ist aufgetreten')
-    } finally {
       setLoading(false)
     }
   }

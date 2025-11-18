@@ -1,8 +1,17 @@
 /**
- * MCP Server (Model Context Protocol)
- * Context 7 MCP Implementation
+ * MCP Server (Model Context Protocol) - LEGACY / ARCHIVED
  * 
- * Start mit: node mcp-server.js
+ * ⚠️ DIESER SERVER IST DEPRECATED
+ * 
+ * Context7 MCP wird jetzt direkt über die Context7 API genutzt:
+ * - Cursor nutzt Context7 MCP lokal via @upstash/context7-mcp
+ * - Frontend nutzt Context7 API direkt (https://context7.com/api/v1)
+ * 
+ * Dieser Express-Server wird nicht mehr benötigt und kann entfernt werden.
+ * 
+ * Wenn du ihn doch nutzen willst:
+ * - npm install im backend Ordner
+ * - node mcp-server.js
  */
 
 const express = require('express')
@@ -15,29 +24,30 @@ app.use(express.json())
 
 // Health Check
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'MCP Server', version: '1.0.0' })
+  res.json({ 
+    status: 'ok', 
+    service: 'Legacy MCP Server', 
+    version: '1.0.0',
+    note: 'This server is deprecated. Use Context7 API directly.'
+  })
 })
 
-// Context Endpoint
+// Context Endpoint - DEPRECATED
 app.post('/context', async (req, res) => {
   try {
     const { query } = req.body
 
-    // Context 7 MCP - Aktuelle Informationen
-    // Hier könnten verschiedene Datenquellen integriert werden:
-    // - Aktuelle Nachrichten
-    // - Wetter
-    // - Kalender
-    // - etc.
-
+    // ⚠️ LEGACY IMPLEMENTATION - Use Context7 API instead
     const context = {
       timestamp: new Date().toISOString(),
-      context: `Aktueller Kontext (${new Date().toLocaleString('de-DE')}):
+      context: `⚠️ DEPRECATED: Use Context7 API directly instead of this server.
+Aktueller Kontext (${new Date().toLocaleString('de-DE')}):
 - Datum: ${new Date().toLocaleDateString('de-DE')}
 - Uhrzeit: ${new Date().toLocaleTimeString('de-DE')}
 ${query ? `- User-Anfrage: ${query}` : ''}
-- Context 7 MCP ist aktiv und bereit`,
-      sources: ['context7-mcp'],
+- Legacy MCP Server ist aktiv (sollte durch Context7 API ersetzt werden)`,
+      sources: ['legacy-mcp-server'],
+      deprecated: true,
     }
 
     res.json(context)
@@ -47,9 +57,12 @@ ${query ? `- User-Anfrage: ${query}` : ''}
   }
 })
 
-// Start Server
+// Start Server (nur für Legacy-Support)
+if (require.main === module) {
 app.listen(PORT, () => {
-  console.log(`MCP Server läuft auf http://localhost:${PORT}`)
-  console.log('Context 7 MCP ist aktiv')
+    console.log(`⚠️  Legacy MCP Server läuft auf http://localhost:${PORT}`)
+    console.log('⚠️  Dieser Server ist deprecated. Nutze Context7 API direkt.')
 })
+}
 
+module.exports = app
