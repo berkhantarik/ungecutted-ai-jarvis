@@ -110,9 +110,10 @@ export default function AdminDashboard() {
             </div>
               <div className="relative z-10 flex h-full flex-col justify-between gap-4">
                 <div>
-                  <p className="inline-flex items-center rounded-full bg-slate-900 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-100 px-3 py-1 shadow-sm shadow-slate-900/30">
-                    JARVIS • PROJEKT CO‑PILOT
-                  </p>
+                <p className="inline-flex items-center gap-2 rounded-full bg-slate-900 text-[10px] font-medium uppercase tracking-[0.2em] text-slate-100 px-3 py-1 shadow-sm shadow-slate-900/30">
+  <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)] animate-pulse" />
+  JARVIS • PROJEKT CO‑PILOT
+</p>
                   <h1 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-tight text-slate-950">
                     Willkommen im Ungecutted AI Command Center.
                   </h1>
